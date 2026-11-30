@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusEase Ezigbo — Campus Life. Made Easier.</title>
+<meta name="description" content="CampusEase Ezigbo is a student support ecosystem: academic materials, CBT, school services, and digital tools that make university life simpler." />
+<meta property="og:title" content="CampusEase Ezigbo — Campus Life. Made Easier." />
+<meta property="og:description" content="From admission and academic support to digital tools that help students navigate university life." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0B3D2E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0B3D2E;
+    --green-700:#14603F;
+    --green-500:#1E8A5A;
+    --green-100:#E6F4EC;
+    --ink-900:#0F1A15;
+    --ink-700:#33413A;
+    --ink-500:#5C6B63;
+    --ink-300:#9AA8A0;
+    --paper:#FFFFFF;
+    --paper-2:#F6F9F7;
+    --line:#DCE5DF;
+    --amber:#B7791F;
+    --amber-bg:#FDF6E3;
+    --blue:#1D4ED8;
+    --blue-bg:#EEF3FF;
+    --radius:14px;
+    --radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(15,26,21,.06),0 1px 3px rgba(15,26,21,.04);
+    --shadow-md:0 4px 12px rgba(15,26,21,.08),0 2px 4px rgba(15,26,21,.04);
+    --shadow-lg:0 16px 40px rgba(15,26,21,.12),0 4px 8px rgba(15,26,21,.06);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink-900);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--green-700);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-block;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--green-700);
+    background:var(--green-100);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+  h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+  h3{font-size:1.15rem;font-weight:700}
+  p{margin:0 0 16px;color:var(--ink-700)}
+  .lead{font-size:1.15rem;color:var(--ink-700);max-width:640px}
+
+  /* SVG icon defaults */
+  .svg-icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink-900)}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--green-700),var(--green-500));
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;
+  }
+  .brand small{display:block;font-size:.7rem;font-weight:600;color:var(--ink-500);letter-spacing:.04em}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--ink-700);font-size:.94rem;font-weight:500}
+  .nav-links a:hover{color:var(--green-700);text-decoration:none}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--ink-900);margin:4px 0;border-radius:2px}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:10px;
+    border:1px solid transparent;cursor:pointer;transition:.18s ease;
+    text-decoration:none;white-space:nowrap;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--green-700);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--green-900)}
+  .btn-ghost{background:transparent;color:var(--ink-900);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--paper-2)}
+  .btn-light{background:#fff;color:var(--green-900);box-shadow:var(--shadow-sm)}
+  .btn-light:hover{background:var(--green-100)}
+  .btn-lg{padding:14px 26px;font-size:1rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:72px 0 64px;
+    background:
+      radial-gradient(1000px 400px at 85% -10%, var(--green-100), transparent 70%),
+      radial-gradient(800px 300px at 0% 0%, #EEF3FF, transparent 60%);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1 span{color:var(--green-700)}
+  .hero .lead{margin-bottom:28px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .hero-note{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink-500)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green-500);box-shadow:0 0 0 3px var(--green-100)}
+
+  /* App mockup */
+  .phone{
+    position:relative;width:100%;max-width:300px;margin:0 auto;
+    background:var(--ink-900);border-radius:36px;padding:10px;
+    box-shadow:var(--shadow-lg);
+  }
+  .phone::before{
+    content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);
+    width:90px;height:18px;background:var(--ink-900);border-radius:0 0 14px 14px;z-index:2;
+  }
+  .phone-screen{
+    background:linear-gradient(180deg,#F8FBF9,#EEF5F0);
+    border-radius:28px;height:520px;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;
+  }
+  .phone-top{padding:22px 18px 8px}
+  .phone-top .hi{font-size:.72rem;color:var(--ink-500);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .phone-top .name{font-size:1.05rem;font-weight:800;color:var(--ink-900)}
+  .phone-body{padding:12px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .app-card{
+    background:#fff;border-radius:14px;padding:12px 14px;
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;
+  }
+  .app-card .ico{
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--green-100);color:var(--green-700);flex-shrink:0;
+  }
+  .app-card .ico .svg-icon{width:20px;height:20px}
+  .app-card .t{font-size:.82rem;font-weight:700;color:var(--ink-900);line-height:1.2}
+  .app-card .s{font-size:.72rem;color:var(--ink-500)}
+  .app-card.highlight{background:linear-gradient(135deg,var(--green-700),var(--green-500));color:#fff}
+  .app-card.highlight .ico{background:rgba(255,255,255,.18);color:#fff}
+  .app-card.highlight .t{color:#fff}
+  .app-card.highlight .s{color:rgba(255,255,255,.8)}
+  .phone-tabbar{
+    margin-top:auto;display:flex;justify-content:space-around;padding:10px 18px 14px;
+    border-top:1px solid rgba(0,0,0,.05);background:rgba(255,255,255,.6);
+  }
+  .phone-tabbar span{font-size:.65rem;color:var(--ink-500);font-weight:600;text-align:center}
+  .phone-tabbar span.active{color:var(--green-700)}
+  .phone-tabbar span::before{content:"";display:block;width:20px;height:20px;margin:0 auto 3px;border-radius:6px;background:currentColor;opacity:.18}
+  .phone-tabbar span.active::before{opacity:.9}
+
+  /* ---------- Section base ---------- */
+  section{padding:72px 0}
+  .section-head{max-width:680px;margin-bottom:40px}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .section-head p{font-size:1.05rem}
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .trust-item .num{font-size:1.5rem;font-weight:800;color:var(--green-700)}
+  .trust-item .lbl{font-size:.85rem;color:var(--ink-500)}
+
+  /* ---------- Ecosystem cards ---------- */
+  .eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .eco-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:.2s ease;position:relative;overflow:hidden;
+  }
+  .eco-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--green-500)}
+  .eco-card .icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--green-100);color:var(--green-700);margin-bottom:14px;
+  }
+  .eco-card .icon .svg-icon{width:24px;height:24px}
+  .eco-card h3{margin-bottom:6px}
+  .eco-card p{font-size:.92rem;margin-bottom:14px}
+  .eco-card .meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600}
+  .eco-card .meta a{color:var(--green-700)}
+  .pill{
+    display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;padding:4px 9px;border-radius:999px;
+  }
+  .pill-live{background:var(--green-100);color:var(--green-700)}
+  .pill-dev{background:var(--amber-bg);color:var(--amber)}
+  .pill-soon{background:var(--blue-bg);color:var(--blue)}
+
+  /* ---------- Services ---------- */
+  .services{background:var(--paper-2)}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .svc{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .svc .icon{
+    width:42px;height:42px;border-radius:11px;flex-shrink:0;
+    display:grid;place-items:center;background:var(--green-100);color:var(--green-700);
+  }
+  .svc .icon .svg-icon{width:22px;height:22px}
+  .svc h3{font-size:1rem;margin-bottom:4px}
+  .svc p{font-size:.88rem;margin:0}
+  .svc ul{margin:8px 0 0;padding-left:18px;font-size:.86rem;color:var(--ink-500)}
+  .svc ul li{margin-bottom:2px}
+
+  /* ---------- CBT explainer ---------- */
+  .cbt{background:linear-gradient(180deg,#fff,var(--paper-2))}
+  .cbt-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .chain{display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .chain-step{
+    display:flex;gap:16px;align-items:flex-start;padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .chain-step:last-child{border-bottom:none}
+  .chain-num{
+    width:32px;height:32px;border-radius:50%;flex-shrink:0;
+    display:grid;place-items:center;background:var(--green-700);color:#fff;font-weight:800;font-size:.85rem;
+  }
+  .chain-step .t{font-weight:700;font-size:.95rem;margin-bottom:2px}
+  .chain-step .d{font-size:.85rem;color:var(--ink-500)}
+  .cbt-note{
+    background:var(--amber-bg);border:1px solid #F0E2BE;border-radius:var(--radius-sm);
+    padding:16px 18px;font-size:.88rem;color:#6B4E12;margin-top:20px;
+  }
+  .cbt-note strong{color:#4A3608}
+
+  /* ---------- App section ---------- */
+  .app-section{background:var(--green-900);color:#fff;position:relative;overflow:hidden}
+  .app-section::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 300px at 90% 10%, rgba(30,138,90,.35), transparent 60%);
+  }
+  .app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+  .app-section h2{color:#fff}
+  .app-section p{color:rgba(255,255,255,.8)}
+  .app-section .eyebrow{background:rgba(255,255,255,.12);color:#B8E6CC}
+  .app-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 28px}
+  .app-feat{display:flex;gap:10px;align-items:flex-start}
+  .app-feat .check{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;background:rgba(30,138,90,.35);
+    display:grid;place-items:center;color:#B8E6CC;
+  }
+  .app-feat .check .svg-icon{width:14px;height:14px}
+  .app-feat .t{font-size:.9rem;font-weight:600;color:#fff}
+  .app-feat .d{font-size:.8rem;color:rgba(255,255,255,.65)}
+  .waitlist{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:22px;
+  }
+  .waitlist h3{color:#fff;font-size:1.05rem;margin-bottom:6px}
+  .waitlist p{font-size:.85rem;margin-bottom:14px;color:rgba(255,255,255,.7)}
+  .form-row{display:flex;gap:8px}
+  .form-row input{
+    flex:1;padding:12px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);color:#fff;font-size:.92rem;font-family:inherit;outline:none;
+  }
+  .form-row input::placeholder{color:rgba(255,255,255,.45)}
+  .form-row input:focus{border-color:var(--green-500);background:rgba(255,255,255,.12)}
+  .form-row button{
+    padding:12px 18px;border-radius:9px;border:none;background:#fff;color:var(--green-900);
+    font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;white-space:nowrap;
+  }
+  .form-row button:hover{background:var(--green-100)}
+  .form-note{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:10px;margin-bottom:0}
+  .form-success{
+    display:none;background:rgba(30,138,90,.25);border:1px solid rgba(30,138,90,.5);
+    border-radius:9px;padding:12px 14px;font-size:.88rem;color:#D4F5E2;margin-top:10px;
+  }
+
+  /* ---------- Lessons / receipt ---------- */
+  .lessons-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .receipt-mock{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow-md);max-width:380px;margin-left:auto;
+  }
+  .receipt-mock .r-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+  .receipt-mock .r-brand{font-weight:800;font-size:.9rem;color:var(--green-700)}
+  .receipt-mock .r-id{font-size:.72rem;color:var(--ink-500);font-family:monospace}
+  .receipt-mock .r-row{display:flex;justify-content:space-between;font-size:.82rem;padding:5px 0;border-bottom:1px solid #F0F3F1}
+  .receipt-mock .r-row:last-of-type{border-bottom:none}
+  .receipt-mock .r-row .k{color:var(--ink-500)}
+  .receipt-mock .r-row .v{font-weight:600;color:var(--ink-900)}
+  .receipt-mock .r-total{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:2px solid var(--green-100);font-weight:800;color:var(--green-700)}
+  .receipt-mock .r-foot{font-size:.68rem;color:var(--ink-300);text-align:center;margin-top:14px}
+
+  /* ---------- Team ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .team-card{text-align:center}
+  .team-avatar{
+    width:88px;height:88px;border-radius:50%;margin:0 auto 12px;
+    background:linear-gradient(135deg,var(--green-100),#D7EDE0);
+    display:grid;place-items:center;font-weight:800;color:var(--green-700);font-size:1.4rem;
+    border:3px solid #fff;box-shadow:var(--shadow-sm);
+  }
+  .team-card .n{font-weight:700;font-size:.95rem}
+  .team-card .r{font-size:.82rem;color:var(--ink-500)}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--paper-2)}
+  .faq-list{max-width:780px;margin:0 auto}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:0;margin-bottom:10px;overflow:hidden;
+  }
+  details[open]{border-color:var(--green-500);box-shadow:var(--shadow-sm)}
+  summary{
+    padding:18px 22px;font-weight:600;font-size:.95rem;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";font-size:1.3rem;font-weight:400;color:var(--green-700);
+    transition:transform .2s;flex-shrink:0;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details .body{padding:0 22px 18px;font-size:.9rem;color:var(--ink-700)}
+
+  /* ---------- Contact / CTA ---------- */
+  .cta-band{
+    background:linear-gradient(135deg,var(--green-700),var(--green-900));
+    color:#fff;border-radius:var(--radius);padding:48px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .cta-band::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(400px 200px at 80% 20%, rgba(30,138,90,.4), transparent 60%);
+  }
+  .cta-band h2{color:#fff;position:relative}
+  .cta-band p{color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 24px;position:relative}
+  .cta-band .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink-900);color:#fff;padding:56px 0 28px;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-brand .brand{color:#fff;margin-bottom:12px}
+  .foot-brand .brand small{color:rgba(255,255,255,.5)}
+  .foot-brand p{color:rgba(255,255,255,.55);font-size:.85rem;max-width:280px}
+  .foot-col h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin:0 0 14px;font-weight:700}
+  .foot-col a{display:block;color:rgba(255,255,255,.75);font-size:.88rem;margin-bottom:9px}
+  .foot-col a:hover{color:#fff;text-decoration:none}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.1);padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:.82rem;color:rgba(255,255,255,.45);
+  }
+  .socials{display:flex;gap:10px}
+  .socials a{
+    width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);
+    display:grid;place-items:center;color:rgba(255,255,255,.7);
+  }
+  .socials a:hover{background:var(--green-700);color:#fff;text-decoration:none}
+  .socials a .svg-icon{width:18px;height:18px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid,.cbt-grid,.app-grid,.lessons-grid{grid-template-columns:1fr;gap:40px}
+    .eco-grid{grid-template-columns:1fr 1fr}
+    .trust-grid{grid-template-columns:1fr 1fr;gap:20px}
+    .team-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .phone{max-width:260px}
+    .phone-screen{height:460px}
+    .receipt-mock{margin:0 auto}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      display:none;position:absolute;top:68px;left:0;right:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:12px 24px 20px;gap:4px;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:10px 0;border-bottom:1px solid var(--paper-2)}
+    .nav-cta .btn-ghost{display:none}
+    .menu-btn{display:block}
+    .eco-grid,.svc-grid,.app-feats,.team-grid{grid-template-columns:1fr}
+    .hero{padding:48px 0}
+    section{padding:56px 0}
+    .cta-band{padding:32px 20px}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .foot-bottom{flex-direction:column;text-align:center}
+    .form-row{flex-direction:column}
+    h1{font-size:2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <div class="brand-mark">CE</div>
+      <div>CampusEase Ezigbo<small>Student Support Ecosystem</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#ecosystem">What We Do</a>
+      <a href="#services">Services</a>
+      <a href="#cbt">CBT</a>
+      <a href="#app">The App</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+      <a href="#app" class="btn btn-primary">Get the App</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Built for students</span>
+      <h1>Campus Life. <span>Made Easier.</span></h1>
+      <p class="lead">From admission and academic support to digital tools that help students navigate university life, CampusEase Ezigbo is building a simpler way for students to get the support they need.</p>
+      <div class="hero-cta">
+        <a href="#app" class="btn btn-primary btn-lg">Get the CampusEase App</a>
+        <a href="#ecosystem" class="btn btn-ghost btn-lg">Explore what we do</a>
+      </div>
+      <div class="hero-note">
+        <span class="dot"></span>
+        The app is built. Join the waitlist for launch updates.
+      </div>
+    </div>
+    <div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-top">
+            <div class="hi">Welcome back</div>
+            <div class="name">CampusEase Student</div>
+          </div>
+          <div class="phone-body">
+            <div class="app-card highlight">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div><div class="t">Academic Materials</div><div class="s">Past questions &amp; resources</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div><div class="t">CBT Practice</div><div class="s">Access with entitlement</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div><div class="t">Course Registration</div><div class="s">Guidance &amp; support</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+              </div>
+              <div><div class="t">Lesson Receipts</div><div class="s">Paid &amp; verified</div></div>
+            </div>
+          </div>
+          <div class="phone-tabbar">
+            <span class="active">Home</span>
+            <span>Materials</span>
+            <span>CBT</span>
+            <span>Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><div class="num">1 App</div><div class="lbl">Completed &amp; ready</div></div>
+    <div class="trust-item"><div class="num">5+ Services</div><div class="lbl">Built around students</div></div>
+    <div class="trust-item"><div class="num">CBT</div><div class="lbl">Entitlement-protected</div></div>
+    <div class="trust-item"><div class="num">1 Ecosystem</div><div class="lbl">One connected experience</div></div>
+  </div>
+</div>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section id="ecosystem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The ecosystem</span>
+      <h2>One ecosystem. Three connected parts.</h2>
+      <p>Each part of CampusEase Ezigbo has a different job — and together they form a complete student support system.</p>
+    </div>
+    <div class="eco-grid">
+      <div class="eco-card">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Public Website</h3>
+        <p>Showcase, inform, build trust, and help you discover everything CampusEase offers.</p>
+        <div class="meta"><span class="pill pill-live">Live now</span><a href="#services">Explore →</a></div>
+      </div>
+      <div class="eco-card">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <h3>Mobile App</h3>
+        <p>The student platform. Manage your account, access entitled materials, and use protected features.</p>
+        <div class="meta"><span class="pill pill-dev">Publishing soon</span><a href="#app">Join waitlist →</a></div>
+      </div>
+      <div class="eco-card">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>CBT Platform</h3>
+        <p>A structured online examination platform, accessible to eligible students through their active entitlement.</p>
+        <div class="meta"><span class="pill pill-dev">In development</span><a href="#cbt">How access works →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we offer</span>
+      <h2>Services built around real student needs.</h2>
+      <p>From academic support to school services, here is how CampusEase Ezigbo helps you move through university life.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div>
+          <h3>Academic Support</h3>
+          <p>Everything you need to prepare, revise, and pass.</p>
+          <ul><li>Past questions &amp; materials</li><li>Course information</li><li>CBT practice</li><li>Academic guidance</li></ul>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+        </div>
+        <div>
+          <h3>School &amp; Student Services</h3>
+          <p>Support with the paperwork and processes around campus life.</p>
+          <ul><li>School-fee assistance</li><li>Course registration</li><li>Clearance support</li><li>Student documentation</li></ul>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <h3>Student Information</h3>
+          <p>Stay ahead with timely updates and opportunities.</p>
+          <ul><li>Admission updates</li><li>School announcements</li><li>Important deadlines</li><li>Scholarships &amp; opportunities</li></ul>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <h3>Digital Student Tools</h3>
+          <p>Products that make campus life simpler and more connected.</p>
+          <ul><li>CampusEase mobile app</li><li>CBT platform</li><li>Lesson receipt generator</li><li>Future student tools</li></ul>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <div>
+          <h3>Growth &amp; Skills</h3>
+          <p>Build practical skills and prepare for life after school.</p>
+          <ul><li>Digital skills</li><li>Career guidance</li><li>Student development</li><li>Practical opportunities</li></ul>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="icon">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+        </div>
+        <div>
+          <h3>Lessons &amp; Tutorials</h3>
+          <p>Attend lessons and receive verified, branded receipts.</p>
+          <ul><li>Lesson registration</li><li>Payment receipts</li><li>Verification &amp; reprint</li><li>Record keeping</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CBT EXPLAINER ============ -->
+<section id="cbt" class="cbt">
+  <div class="wrap cbt-grid">
+    <div>
+      <span class="eyebrow">CampusEase CBT</span>
+      <h2>A structured online examination platform.</h2>
+      <p>Built to make computer-based testing easier, more reliable, and accessible for students and institutions. CBT access is available to eligible CampusEase students through their active entitlement.</p>
+      <div class="cbt-note">
+        <strong>How access works:</strong> CBT access requires an activated CampusEase account and the appropriate entitlement. Download the app, activate your account, and get your entitlement to access CBT.
+      </div>
+    </div>
+    <div>
+      <div class="chain">
+        <div class="chain-step">
+          <div class="chain-num">1</div>
+          <div><div class="t">Download the CampusEase App</div><div class="d">Get the app and create your student account.</div></div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">2</div>
+          <div><div class="t">Activate your account</div><div class="d">Verify your student details to activate access.</div></div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">3</div>
+          <div><div class="t">Get your entitlement</div><div class="d">Your eligible CBT access is confirmed in the app.</div></div>
+        </div>
+        <div class="chain-step">
+          <div class="chain-num">4</div>
+          <div><div class="t">Access CBT and write your exam</div><div class="d">Launch the CBT platform from your entitled account.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP SECTION ============ -->
+<section id="app" class="app-section">
+  <div class="wrap app-grid">
+    <div>
+      <span class="eyebrow">The CampusEase App</span>
+      <h2>Your student platform, already built.</h2>
+      <p>The CampusEase mobile app is complete and ready. It is the gateway to your entitled student services — from materials and CBT to course support and receipts.</p>
+      <div class="app-feats">
+        <div class="app-feat"><div class="check"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="t">Academic materials</div><div class="d">Past questions &amp; resources</div></div></div>
+        <div class="app-feat"><div class="check"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="t">CBT access</div><div class="d">Entitlement-protected</div></div></div>
+        <div class="app-feat"><div class="check"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="t">Course support</div><div class="d">Registration &amp; clearance</div></div></div>
+        <div class="app-feat"><div class="check"><svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="t">Lesson receipts</div><div class="d">Paid &amp; verified</div></div></div>
+      </div>
+      <div class="waitlist">
+        <h3>Get notified when the app launches</h3>
+        <p>The app is built and will be published soon. Join the waitlist to be the first to know.</p>
+        <form class="form-row" id="waitlistForm">
+          <input type="email" placeholder="Enter your email address" required aria-label="Email address" />
+          <button type="submit">Notify me</button>
+        </form>
+        <div class="form-success" id="formSuccess">You're on the list. We'll let you know when the app is live.</div>
+        <p class="form-note">No spam. Just launch updates and important CampusEase news.</p>
+      </div>
+    </div>
+    <div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-top">
+            <div class="hi">CampusEase</div>
+            <div class="name">Student Dashboard</div>
+          </div>
+          <div class="phone-body">
+            <div class="app-card highlight">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div><div class="t">My Materials</div><div class="s">12 resources available</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div><div class="t">CBT Access</div><div class="s">Entitlement active</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div><div class="t">Course Registration</div><div class="s">Semester ready</div></div>
+            </div>
+            <div class="app-card">
+              <div class="ico">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+              </div>
+              <div><div class="t">My Receipts</div><div class="s">All payments verified</div></div>
+            </div>
+          </div>
+          <div class="phone-tabbar">
+            <span class="active">Home</span>
+            <span>Materials</span>
+            <span>CBT</span>
+            <span>Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSONS / RECEIPT ============ -->
+<section id="lessons">
+  <div class="wrap lessons-grid">
+    <div>
+      <span class="eyebrow">Lessons &amp; tutorials</span>
+      <h2>Attend lessons. Get a verified receipt.</h2>
+      <p>When you register and pay for a CampusEase lesson or tutorial, you receive a branded, verifiable receipt — generated automatically and easy to keep.</p>
+      <p>Every receipt carries a unique ID, payment details, and verification information, so there is no confusion about what you paid for.</p>
+      <a href="#contact" class="btn btn-primary">Ask about lessons</a>
+    </div>
+    <div>
+      <div class="receipt-mock">
+        <div class="r-head">
+          <div class="r-brand">CampusEase Ezigbo</div>
+          <div class="r-id">#CE-2025-0142</div>
+        </div>
+        <div class="r-row"><span class="k">Student</span><span class="v">A. Student</span></div>
+        <div class="r-row"><span class="k">Matric / JAMB</span><span class="v">2025/12345</span></div>
+        <div class="r-row"><span class="k">Course / Subject</span><span class="v">MTH 101</span></div>
+        <div class="r-row"><span class="k">Lesson type</span><span class="v">Tutorial</span></div>
+        <div class="r-row"><span class="k">Session</span><span class="v">2025/2026</span></div>
+        <div class="r-row"><span class="k">Payment date</span><span class="v">12 Nov 2025</span></div>
+        <div class="r-row"><span class="k">Status</span><span class="v" style="color:var(--green-700)">Paid</span></div>
+        <div class="r-total"><span>Total</span><span>₦5,000</span></div>
+        <div class="r-foot">Authorized by CampusEase Ezigbo · Verify with receipt ID</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Our team</span>
+      <h2>The people behind CampusEase Ezigbo.</h2>
+      <p>A small, focused team building practical support for students.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">CE</div><div class="n">Team Member</div><div class="r">Founder</div></div>
+      <div class="team-card"><div class="team-avatar">CE</div><div class="n">Team Member</div><div class="r">Product &amp; Design</div></div>
+      <div class="team-card"><div class="team-avatar">CE</div><div class="n">Team Member</div><div class="r">Academic Support</div></div>
+      <div class="team-card"><div class="team-avatar">CE</div><div class="n">Team Member</div><div class="r">Student Services</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions students ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Is the CampusEase app available now?</summary>
+        <div class="body">The app is fully built. We are completing publishing, so it will be available on the Play Store soon. Join the waitlist to be notified the moment it goes live.</div>
+      </details>
+      <details>
+        <summary>How do I access CBT?</summary>
+        <div class="body">CBT access is available to eligible CampusEase students through their active entitlement. Download the app, activate your account, get your entitlement, then access CBT from inside the app.</div>
+      </details>
+      <details>
+        <summary>Can I use CBT directly from the website?</summary>
+        <div class="body">No. CBT is a protected platform. Access is only available through the CampusEase app after your entitlement is verified. The website explains CBT but does not provide direct access.</div>
+      </details>
+      <details>
+        <summary>What services does CampusEase offer?</summary>
+        <div class="body">Academic support (past questions, materials, CBT), school and student services (fee assistance, registration, clearance), student information, digital tools (app, CBT, receipt generator), and growth/skills initiatives.</div>
+      </details>
+      <details>
+        <summary>How do lesson receipts work?</summary>
+        <div class="body">When you register and pay for a CampusEase lesson or tutorial, you receive a branded receipt with a unique ID, payment details, and verification information. This makes record-keeping simple and verifiable.</div>
+      </details>
+      <details>
+        <summary>How do I contact CampusEase?</summary>
+        <div class="body">Use the contact section below, or reach us through any of our social channels. We respond to student questions as quickly as possible.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / CTA ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Ready to make campus life easier?</h2>
+      <p>Join the waitlist for the CampusEase app, ask about lessons, or reach out to our team. We are here to help.</p>
+      <div class="actions">
+        <a href="#app" class="btn btn-light btn-lg">Join the waitlist</a>
+        <a href="mailto:hello@campusease.com" class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <div class="brand-mark">CE</div>
+          <div>CampusEase Ezigbo<small>Student Support Ecosystem</small></div>
+        </a>
+        <p>Building a simpler way for students to navigate university life — from admission and academics to digital tools and support.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#ecosystem">What We Do</a>
+        <a href="#services">Services</a>
+        <a href="#cbt">CBT</a>
+        <a href="#app">The App</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="#contact">WhatsApp Community</a>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">X / Twitter</a>
+        <a href="#contact">Email</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 CampusEase Ezigbo. All rights reserved.</div>
+      <div class="socials">
+        <a href="#contact" aria-label="WhatsApp"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a href="#contact" aria-label="Instagram"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#contact" aria-label="X"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <a href="mailto:hello@campusease.com" aria-label="Email"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+  }
+  // Waitlist form (front-end only for now; wire to Pages Function later)
+  const form = document.getElementById('waitlistForm');
+  const success = document.getElementById('formSuccess');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  }
+</script>
+
+</body>
+</html>
