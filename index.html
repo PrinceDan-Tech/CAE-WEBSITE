@@ -8,27 +8,28 @@
 <meta property="og:title" content="CampusEase Ezigbo — Campus Life. Made Easier." />
 <meta property="og:description" content="From admission and academic support to digital tools that help students navigate university life." />
 <meta property="og:type" content="website" />
-<meta name="theme-color" content="#0B3D2E" />
+<meta name="theme-color" content="#0B1F4B" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --green-900:#0B3D2E;
-    --green-700:#14603F;
-    --green-500:#1E8A5A;
-    --green-100:#E6F4EC;
-    --ink-900:#0F1A15;
-    --ink-700:#33413A;
-    --ink-500:#5C6B63;
-    --ink-300:#9AA8A0;
+  :root{
+    --green-900:#0B1F4B;
+    --green-700:#0B1F4B;
+    --green-500:#F5B301;
+    --green-100:#FFF8E1;
+    --ink-900:#0B1F4B;
+    --ink-700:#334155;
+    --ink-500:#647087;
+    --ink-300:#8A94A6;
     --paper:#FFFFFF;
-    --paper-2:#F6F9F7;
-    --line:#DCE5DF;
-    --amber:#B7791F;
-    --amber-bg:#FDF6E3;
-    --blue:#1D4ED8;
-    --blue-bg:#EEF3FF;
+    --paper-2:#F5F7FA;
+    --line:#E2E8F0;
+    --amber:#F59E0B;
+    --amber-bg:#FEF3C7;
+    --blue:#3B82F6;
+    --blue-bg:#DBEAFE;
     --radius:14px;
     --radius-sm:10px;
     --shadow-sm:0 1px 2px rgba(15,26,21,.06),0 1px 3px rgba(15,26,21,.04);
@@ -426,7 +427,7 @@
     </nav>
     <div class="nav-cta">
       <a href="#contact" class="btn btn-ghost">Contact</a>
-      <a href="#app" class="btn btn-primary">Get the App</a>
+      <a href="/download/" class="btn btn-primary">Get the App</a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -443,7 +444,7 @@
       <h1>Campus Life. <span>Made Easier.</span></h1>
       <p class="lead">From admission and academic support to digital tools that help students navigate university life, CampusEase Ezigbo is building a simpler way for students to get the support they need.</p>
       <div class="hero-cta">
-        <a href="#app" class="btn btn-primary btn-lg">Get the CampusEase App</a>
+        <a href="/download/" class="btn btn-primary btn-lg">Download the CampusEase App</a>
         <a href="#ecosystem" class="btn btn-ghost btn-lg">Explore what we do</a>
       </div>
       <div class="hero-note">
@@ -809,7 +810,7 @@
       <h2>Ready to make campus life easier?</h2>
       <p>Join the waitlist for the CampusEase app, ask about lessons, or reach out to our team. We are here to help.</p>
       <div class="actions">
-        <a href="#app" class="btn btn-light btn-lg">Join the waitlist</a>
+        <a href="/download/" class="btn btn-light btn-lg">Download the App</a>
         <a href="mailto:hello@campusease.com" class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,.3)">Email us</a>
       </div>
     </div>
@@ -860,7 +861,18 @@
     </div>
   </div>
 </footer>
-
+<script>
+  // Referral code capture — reads ?ref= from URL and persists 30 days
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get('ref') || params.get('aff') || params.get('via');
+    if (ref && /^[a-zA-Z0-9_-]{4,32}$/.test(ref)) {
+      const rootDomain = location.hostname.split('.').slice(-2).join('.');
+      document.cookie = `ce_ref=${encodeURIComponent(ref)}; max-age=${30*24*60*60}; path=/; domain=.${rootDomain}; SameSite=Lax`;
+      localStorage.setItem('ce_ref', ref);
+    }
+  })();
+</script>  
 <script>
   // Mobile menu toggle
   const menuBtn = document.getElementById('menuBtn');
