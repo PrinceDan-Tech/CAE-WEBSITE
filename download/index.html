@@ -126,6 +126,42 @@
     font-size:.78rem;color:var(--ce-text-muted);
     margin-top:24px;line-height:1.5;
   }
+  .ref-banner{
+    display:none;
+    background:#FFF7E0;
+    border:1px solid var(--ce-gold);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:20px;
+    text-align:left;
+    font-size:.86rem;
+    color:var(--ce-text-primary);
+  }
+  .ref-banner.show{display:block}
+  .ref-banner .ref-code{
+    font-family:monospace;
+    font-weight:700;
+    letter-spacing:.5px;
+    color:var(--ce-primary);
+  }
+  .ref-banner .ref-copy{
+    margin-left:8px;
+    background:var(--ce-gold);
+    color:var(--ce-primary);
+    border:none;
+    border-radius:8px;
+    padding:4px 10px;
+    font-size:.78rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .ref-banner .ref-copy:hover{background:var(--ce-gold-light)}
+  .ref-banner .ref-hint{
+    display:block;
+    margin-top:6px;
+    font-size:.78rem;
+    color:var(--ce-text-secondary);
+  }
 </style>
 </head>
 <body>
@@ -138,7 +174,13 @@
 </div>
 <div class="wrap">
   <div class="card">
-    <a href="/download/campusease.apk" class="btn-download" download>
+    <div id="refBanner" class="ref-banner">
+      <span>Your referral code: <span id="refCode" class="ref-code"></span></span>
+      <button type="button" class="ref-copy" onclick="copyRef()">Copy</button>
+      <span class="ref-hint">Copy this code, then paste it in the app's signup screen under "Referral Code".</span>
+    </div>
+
+    <a href="/download/campusease.apk" class="btn-download" download id="downloadBtn">
       <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Download APK
     </a>
@@ -169,8 +211,46 @@
       const rootDomain = location.hostname.split('.').slice(-2).join('.');
       document.cookie = `ce_ref=${encodeURIComponent(ref)}; max-age=${30*24*60*60}; path=/; domain=.${rootDomain}; SameSite=Lax`;
       localStorage.setItem('ce_ref', ref);
+
+      // Also surface the code to the user for the APK flow:
+      // the cookie/localStorage does not cross into the Android app,
+      // so we show the code and put it on the clipboard.
+      const banner = document.getElementById('refBanner');
+      const codeEl = document.getElementById('refCode');
+      if (banner && codeEl) {
+        codeEl.textContent = ref;
+        banner.classList.add('show');
+      }
+
+      // Copy to clipboard on Download tap (before download starts).
+      const dl = document.getElementById('downloadBtn');
+      if (dl) {
+        dl.addEventListener('click', function() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ref).catch(function(){});
+          }
+        });
+      }
+
+      // Best-effort: also try to copy on page load so it is already
+      // in the clipboard if the user opens the app after the browser.
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ref).catch(function(){});
+      }
     }
   })();
+
+  function copyRef() {
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get('ref') || params.get('aff') || params.get('via');
+    if (!ref) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ref).then(function() {
+        const btn = event && event.target;
+        if (btn) { btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }
+      }).catch(function(){});
+    }
+  }
 </script>
 </body>
 </html>
